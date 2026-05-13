@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieHub - Movie Recommendation System</title>
+    <link rel="stylesheet" href="/styles.css?v=1.1">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">MovieHub</div>
+    <nav id="navLinks" class="nav-links hidden">
+        <button class="nav-btn" data-view="dashboardView">Dashboard</button>
+        <button class="nav-btn" data-view="watchlistView">Watchlist</button>
+        <button class="nav-btn" data-view="recommendationsView">Recommendations</button>
+        <button class="nav-btn" data-view="omdbView">OMDb Search</button>
+        <button class="nav-btn logout" id="logoutBtn">Logout</button>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- Auth View (Login / Register) designed like JustWatch Hero -->
+    <div id="authView" class="view">
+        <div class="auth-navbar">
+            <div class="brand" style="cursor: pointer" onclick="resetAuthView()">MovieHub</div>
+            <div class="auth-nav-btns">
+                <button class="nav-signin-btn secondary" onclick="toggleAuthForm('register')">Register</button>
+                <button class="nav-signin-btn" onclick="toggleAuthForm('login')">Sign In</button>
+            </div>
+        </div>
+        <div class="auth-content">
+            <h1 class="hero-title">Unlimited movies, shows, and more</h1>
+            
+            <div id="heroActions" class="hero-actions">
+                <p class="hero-lead">Ready to watch? Click below to create your account.</p>
+                <button class="get-started-btn" onclick="toggleAuthForm('register')">
+                    Get Started <span class="arrow">&gt;</span>
+                </button>
+            </div>
+            
+            <div id="authFormsContainer" class="auth-container hidden">
+                <form id="loginForm" class="auth-box login-box">
+                    <h3>Sign In</h3>
+                    <input type="email" id="loginEmail" placeholder="Email Address" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit" class="primary-btn">Sign In</button>
+                </form>
+                <form id="registerForm" class="auth-box">
+                    <h3>Create Account</h3>
+                    <input type="text" id="registerName" placeholder="Full Name" required>
+                    <input type="email" id="registerEmail" placeholder="Email Address" required>
+                    <input type="password" id="registerPassword" placeholder="Password" required>
+                    <button type="submit" class="secondary-btn">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <section id="dashboardView" class="hidden">
+        <div class="card">
+            <h2>Browse Movies</h2>
+            <div class="filters">
+                <input id="searchQuery" type="text" placeholder="Search by movie title">
+                <button id="searchBtn">Search</button>
+            </div>
+            <div id="moviesList" class="grid"></div>
+        </div>
+    </section>
+
+    <section id="watchlistView" class="hidden">
+        <div class="card">
+            <h2>My Watchlist</h2>
+            <div id="watchlistList" class="grid"></div>
+        </div>
+    </section>
+
+    <section id="recommendationsView" class="hidden">
+        <div class="card">
+            <h2>Personalized Recommendations</h2>
+            <button id="refreshRecommendationsBtn">Refresh Recommendations</button>
+            <div id="recommendationsList" class="grid"></div>
+        </div>
+    </section>
+
+    <section id="omdbView" class="hidden">
+        <div class="card">
+            <h2>OMDb Explorer</h2>
+            <div class="filters">
+                <input id="omdbTitle" type="text" placeholder="Search OMDb title">
+                <button id="omdbSearchBtn">Search OMDb</button>
+            </div>
+            <div id="omdbList" class="grid"></div>
+        </div>
+    </section>
+
+    <section id="messageBox" class="message hidden"></section>
+</main>
+
+<!-- Video Modal -->
+<div id="videoModal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close-btn" id="closeVideoBtn">&times;</button>
+        <h2 id="videoTitle">Movie Trailer</h2>
+        <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+            <iframe id="demoVideo" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="limit-msg">You are watching a limited demonstration video. Full access requires premium.</p>
+    </div>
+</div>
+
+<script src="/app.js?v=1.1"></script>
+</body>
+</html>
